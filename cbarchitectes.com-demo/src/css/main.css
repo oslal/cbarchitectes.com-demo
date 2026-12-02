@@ -1,0 +1,390 @@
+/* =========================================================
+   CB Architectes, démo statique : styles de base (étape 1)
+   Valeurs relevées sur cbarchitectes.com (styles calculés, 2026-12-02).
+   Points d'arrêt = ceux de Bootstrap, utilisés par le thème actuel :
+   768 px et 992 px.
+   ========================================================= */
+
+/* ---------- Polices : Neurial Grotesk (fichiers dans src/fonts/) ---------- */
+@font-face {
+  font-family: "Neurial Grotesk";
+  src: url("../fonts/NeurialGrotesk-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Neurial Grotesk";
+  src: url("../fonts/NeurialGrotesk-Medium.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Neurial Grotesk";
+  src: url("../fonts/NeurialGrotesk-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ---------- Variables ---------- */
+:root {
+  --font: "Neurial Grotesk", "Helvetica Neue", Arial, sans-serif;
+
+  --c-black: #000;
+  --c-white: #fff;
+  --c-menu: #292929;                     /* fond du menu */
+  --c-menu-translucent: rgba(41, 41, 41, 0.74);
+  --c-muted: #bababa;                    /* petit texte du pied de page */
+
+  --container-max: 1350px;
+  --gutter: 22px;                        /* 12px à partir de 992px */
+
+  --header-pad-top: 18px;                /* 55px à partir de 768px */
+  --logo-w: 66px;                        /* 84px à partir de 768px */
+  --logo-gap: 14px;                      /* 24px à partir de 768px */
+
+  --fs-body: 14px;   --lh-body: 1.5;     /* 14/21 */
+  --fs-h1: 37px;                         /* 40px dès 768, 48px dès 992 */
+  --fs-h2: 34px;                         /* 42px dès 768 */
+  --fs-h3: 24px;
+  --fs-h5: 18px;
+  --fs-menu: 34px;   --lh-menu: 1.3;     /* 48/1.12 dès 768 */
+  --fs-btn: 16px;
+  --fs-small: 12px;
+
+  --footer-pad: 30px;                    /* 120px dès 768 */
+
+  --ease: ease-in-out;
+}
+
+@media (min-width: 768px) {
+  :root {
+    --header-pad-top: 55px;
+    --logo-w: 84px;
+    --logo-gap: 24px;
+    --fs-h1: 40px;
+    --fs-h2: 42px;
+    --fs-menu: 48px;
+    --lh-menu: 1.12;
+    --footer-pad: 120px;
+  }
+}
+@media (min-width: 992px) {
+  :root {
+    --gutter: 12px;
+    --fs-h1: 48px;
+  }
+}
+
+/* ---------- Base ---------- */
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  font-family: var(--font);
+  font-weight: 400;
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  color: var(--c-black);
+  background: var(--c-white);
+  -webkit-font-smoothing: antialiased;
+}
+
+img, svg, video { display: block; max-width: 100%; }
+
+a { color: inherit; text-decoration: none; }
+
+ul { list-style: none; margin: 0; padding: 0; }
+
+p { margin: 0 0 1em; }
+
+h1, h2, h3, h4, h5, h6 { margin: 0; font-weight: 400; }
+h1 { font-size: var(--fs-h1); font-weight: 500; line-height: 1.3; }
+h2 { font-size: var(--fs-h2); font-weight: 400; line-height: 1.3; }
+h3 { font-size: var(--fs-h3); font-weight: 700; line-height: 1.4; }
+h5 { font-size: var(--fs-h5); font-weight: 400; line-height: 1.2; }
+
+.btn {
+  display: inline-block;
+  font-size: var(--fs-btn);
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--c-black);
+}
+
+.container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.skip-link {
+  position: absolute;
+  left: 8px;
+  top: -100px;
+  z-index: 100;
+  padding: 8px 12px;
+  background: var(--c-black);
+  color: var(--c-white);
+}
+.skip-link:focus { top: 8px; }
+
+:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+
+/* ---------- En-tête ---------- */
+.site-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 40;
+  padding-top: var(--header-pad-top);
+  color: var(--c-white);              /* logo + burger blancs sur le hero */
+  pointer-events: none;               /* la bande transparente ne bloque pas les clics */
+  transition: color 0.5s var(--ease);
+}
+.site-header a,
+.site-header button { pointer-events: auto; }
+
+.site-header__inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+/* Logo : barre / CB / barre */
+.site-logo {
+  display: inline-flex;
+  flex-direction: column;
+  gap: var(--logo-gap);
+  width: var(--logo-w);
+  max-height: calc(9px + 49px + 9px + 2 * var(--logo-gap));
+  overflow: hidden;
+  transition: max-height 0.5s var(--ease);
+}
+.site-logo svg { width: 100%; height: auto; flex-shrink: 0; }
+
+/* Burger : deux traits de 31×4, écart de 10px */
+.menu-toggle {
+  display: inline-flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 10px 0 10px 10px;
+  margin: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+}
+.menu-toggle__line {
+  display: block;
+  width: 31px;
+  height: 4px;
+  background: currentColor;
+  transition: transform 0.5s var(--ease);
+}
+
+/* Défilement : logo réduit à la barre du haut, logo et burger en noir */
+.site-header.is-scrolled { color: var(--c-black); }
+.site-header.is-scrolled .site-logo { max-height: 9px; }
+
+/* Menu ouvert : tout redevient blanc, logo complet, burger = un seul trait */
+.menu-open .site-header { color: var(--c-white); }
+.menu-open .site-header .site-logo { max-height: calc(9px + 49px + 9px + 2 * var(--logo-gap)); }
+.menu-open .menu-toggle__line:nth-child(2) { transform: translateY(-14px); }
+
+/* ---------- Menu plein écran ---------- */
+.menu-page {
+  position: fixed;
+  inset: 0;
+  z-index: 39;
+  display: flex;
+  flex-direction: column;
+  padding-bottom: 56px;
+  color: var(--c-white);
+  visibility: hidden;
+  transition: visibility 0s linear 0.6s;   /* reste visible pendant l'animation de fermeture */
+}
+.menu-open .menu-page {
+  visibility: visible;
+  transition-delay: 0s;
+}
+.menu-open body { overflow: hidden; }
+
+/* Deux panneaux (moitié haute, moitié basse) qui s'élargissent */
+.menu-bg {
+  position: absolute;
+  left: 0;
+  z-index: 2;
+  width: 0;
+  height: 50%;
+  background: var(--c-menu);
+  transition: width 0.5s, background-color 0.45s;
+}
+.menu-bg--1 { top: 0; }
+.menu-bg--2 { bottom: 0; }
+.menu-open .menu-bg { width: 100%; }
+
+/* Image de la page survolée, visible à travers le fond translucide */
+.menu-images {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+.menu-images img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  opacity: 0;
+  transition: opacity 0.45s;
+}
+.menu-images img.is-active { opacity: 1; }
+.menu-page.has-image .menu-bg { background: var(--c-menu-translucent); }
+@media (hover: none) {
+  .menu-page.has-image .menu-bg { background: var(--c-menu); }
+}
+
+.menu-page__inner {
+  position: relative;
+  z-index: 3;
+  margin-top: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+}
+@media (min-width: 768px) {
+  .menu-page__inner { flex-direction: row; }
+}
+
+.menu-nav { padding-top: 60px; }
+.menu-nav li { overflow: hidden; }
+.menu-nav a {
+  display: inline-block;
+  padding: 2px 0;
+  font-size: var(--fs-menu);
+  font-weight: 400;
+  line-height: var(--lh-menu);
+  color: var(--c-white);
+  opacity: 0;
+  transform: translateY(-60px);
+  transition: opacity 0.5s, transform 0.5s;
+}
+/* Entrée en cascade ; --i est posé par menu.js (délais à vérifier) */
+.menu-open .menu-nav a {
+  opacity: 1;
+  transform: none;
+  transition-delay: calc(0.3s + var(--i, 0) * 0.1s);
+}
+
+.menu-social {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  width: 100%;
+  max-width: 125px;
+  padding-top: 70px;
+  font-weight: 700;
+  font-size: 14px;
+  line-height: 1.1;
+  opacity: 0;
+  transform: translateY(-100px);
+  transition: opacity 0.6s, transform 0.6s;
+}
+.menu-open .menu-social {
+  opacity: 1;
+  transform: none;
+  transition-delay: 0.5s;
+}
+
+/* ---------- Pied de page ---------- */
+.site-footer {
+  padding-block: var(--footer-pad);
+}
+/* MISE EN PAGE PROVISOIRE : colonnes non mesurées, à ajuster au tour de corrections */
+.site-footer__grid {
+  display: grid;
+  gap: 32px;
+}
+@media (min-width: 768px) {
+  .site-footer__grid {
+    grid-template-columns: auto 1fr 1fr 1fr;
+    align-items: start;
+    gap: 24px;
+  }
+}
+.site-footer__logo {
+  display: inline-flex;
+  flex-direction: column;
+  gap: var(--logo-gap);
+  width: var(--logo-w);
+  color: var(--c-black);
+}
+.site-footer__logo svg { width: 100%; height: auto; }
+
+.site-footer__nav a,
+.site-footer__contact > a,
+.site-footer__social a,
+.site-footer__meta a { font-weight: 700; }
+
+.site-footer__social { margin-bottom: 1em; }
+.site-footer__meta p { margin: 0 0 4px; }
+.site-footer .small {
+  font-size: var(--fs-small);
+  line-height: 1.5;
+  color: var(--c-muted);
+}
+.site-footer .small a { font-weight: 400; }
+
+/* ---------- Curseur personnalisé (carré de 18px) ---------- */
+.cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 99;
+  width: 18px;
+  height: 18px;
+  background: var(--c-black);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.2s, background-color 0.3s;
+}
+.cursor.is-visible { opacity: 1; }
+.menu-open .cursor { background: var(--c-white); }
+
+/* ---------- PLACEHOLDERS étape 1 (à supprimer à l'étape 2) ---------- */
+.placeholder-hero {
+  display: flex;
+  align-items: flex-end;
+  min-height: 100vh;
+  padding-bottom: 15vh;
+  background: var(--c-menu);
+  color: var(--c-white);
+}
+.placeholder-section {
+  min-height: 100vh;
+  padding-block: 120px;
+}
+.placeholder-section h2 { margin-bottom: 24px; }
+
+/* ---------- Accessibilité : mouvement réduit ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0s !important;
+    transition-delay: 0s !important;
+    animation: none !important;
+  }
+}
