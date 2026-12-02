@@ -1,0 +1,100 @@
+{%- macro logoBar() -%}
+<svg class="logo-bar" width="84" height="9" viewBox="0 0 84 9" aria-hidden="true" focusable="false"><path d="M83.7262 0H0V8.53828H83.7262V0Z" fill="currentColor"/></svg>
+{%- endmacro -%}
+{%- macro logoCB() -%}
+<svg class="logo-cb" width="84" height="49" viewBox="0 0 84 49" aria-hidden="true" focusable="false"><path d="M24.1628 0.328945C35.5745 0.328945 41.4628 6.7084 41.4628 6.7084L37.3751 13.0151C37.3751 13.0151 32.0221 8.06677 24.5765 8.06677C14.6734 8.06677 8.85805 15.4407 8.85805 24.1246C8.85805 32.8084 14.868 40.8373 24.6495 40.8373C32.7763 40.8373 38.251 34.9187 38.251 34.9187L42.7281 41.0313C42.7281 41.0313 36.2558 48.5994 24.3088 48.5994C9.97732 48.6236 0.0742188 38.0235 0.0742188 24.2701C0.0742188 10.5167 10.3666 0.304688 24.1628 0.304688V0.328945Z" fill="currentColor"/><path d="M50.5634 1.10547H67.3281C75.7713 1.10547 81.7813 5.44738 81.7813 13.1609C81.7813 17.5029 79.6644 21.2626 76.0876 23.1546V23.2759C81.246 24.7798 83.6792 29.5341 83.6792 34.2641C83.6792 43.6028 76.1606 47.8235 67.4984 47.8235H50.5391V1.10547H50.5634ZM67.3281 20.1953C71.0266 20.1953 73.1434 17.5514 73.1434 14.204C73.1434 10.8566 71.1725 8.40667 67.2064 8.40667H59.0796V20.1953H67.3281ZM68.1797 40.5223C72.5351 40.5223 74.9927 37.6842 74.9927 33.7547C74.9927 29.8251 72.4865 27.0357 68.1797 27.0357H59.0796V40.5223H68.1797Z" fill="currentColor"/></svg>
+{%- endmacro -%}
+<!doctype html>
+<html lang="{{ site.lang }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  {# Démo : ne pas indexer #}
+  <meta name="robots" content="noindex, nofollow">
+  <title>{% if title %}{{ title }} | {% endif %}{{ site.name }}</title>
+  <meta property="og:locale" content="{{ site.locale }}">
+  <meta property="og:site_name" content="{{ site.name }}">
+  <link rel="preload" href="{{ '/fonts/NeurialGrotesk-Regular.woff2' | url }}" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="{{ '/css/main.css' | url }}">
+  <script src="{{ '/js/menu.js' | url }}" defer></script>
+  <script src="{{ '/js/cursor.js' | url }}" defer></script>
+</head>
+<body class="{{ bodyClass }}">
+  <a class="skip-link" href="#contenu">Aller au contenu</a>
+
+  {# ---------- Menu plein écran ---------- #}
+  <div class="menu-page" id="menu-page" inert>
+    <span class="menu-bg menu-bg--1"></span>
+    <span class="menu-bg menu-bg--2"></span>
+    <div class="menu-images" aria-hidden="true">
+      {%- for item in site.menu %}
+      <img src="{{ item.image | url }}" alt="" loading="lazy" decoding="async">
+      {%- endfor %}
+    </div>
+    <div class="container menu-page__inner">
+      <nav aria-label="Menu principal">
+        <ul class="menu-nav">
+          {%- for item in site.menu %}
+          <li><a href="{{ item.url | url }}"{% if page.url == item.url %} aria-current="page"{% endif %}>{{ item.label }}</a></li>
+          {%- endfor %}
+        </ul>
+      </nav>
+      <ul class="menu-social">
+        {%- for s in site.social %}
+        <li><a href="{{ s.url }}" target="_blank" rel="noopener">{{ s.label }}</a></li>
+        {%- endfor %}
+      </ul>
+    </div>
+  </div>
+
+  {# ---------- En-tête fixe ---------- #}
+  <header class="site-header" id="site-header">
+    <div class="container site-header__inner">
+      <a class="site-logo" href="{{ '/' | url }}" aria-label="CB Architectes, accueil">
+        {{ logoBar() }}{{ logoCB() }}{{ logoBar() }}
+      </a>
+      <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="menu-page" aria-label="Ouvrir le menu">
+        <span class="menu-toggle__line"></span>
+        <span class="menu-toggle__line"></span>
+      </button>
+    </div>
+  </header>
+
+  <main id="contenu">
+    {{ content | safe }}
+  </main>
+
+  {# ---------- Pied de page ---------- #}
+  <footer class="site-footer">
+    <div class="container site-footer__grid">
+      {# PLACEHOLDER : le logo complet du pied de page (285×115) reste à récupérer ; on réutilise le logo de l'en-tête #}
+      <a class="site-footer__logo" href="{{ '/' | url }}" aria-label="CB Architectes, accueil">
+        {{ logoBar() }}{{ logoCB() }}{{ logoBar() }}
+      </a>
+
+      <ul class="site-footer__nav">
+        {%- for item in site.menu %}{% if item.label != "Contact" %}
+        <li><a href="{{ item.url | url }}">{{ item.label }}</a></li>
+        {%- endif %}{% endfor %}
+      </ul>
+
+      <div class="site-footer__contact">
+        <a href="{{ '/contact/' | url }}">Contact</a>
+        <p>{{ site.address[0] }}<br>{{ site.address[1] }}</p>
+      </div>
+
+      <div class="site-footer__meta">
+        <ul class="site-footer__social">
+          {%- for s in site.social %}
+          <li><a href="{{ s.url }}" target="_blank" rel="noopener">{{ s.label }}</a></li>
+          {%- endfor %}
+        </ul>
+        <p><span class="label">Conçu par :</span> <a href="{{ site.designer.url }}" target="_blank" rel="noopener">{{ site.designer.label }}</a></p>
+        <p><span class="label">Crédit photo :</span> {{ site.photoCredit }}</p>
+        <p class="small"><a href="{{ '/politique-termes-et-conditions/' | url }}">Politiques, termes et conditions.</a></p>
+        <p class="small">{{ site.copyright }}</p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
