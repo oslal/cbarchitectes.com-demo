@@ -1,0 +1,19 @@
+---
+layout: base.njk
+---
+{#- Gabarit de projet — version provisoire. Le gabarit complet (métadonnées, blocs texte/image) est l'étape 5. -#}
+<section class="hero">
+  {% media image, title, "", "hero__bg" %}
+  <div class="container hero__text">
+    <h1>{{ title }}</h1>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container stack stack--lg">
+    <p class="project-card__cat">{{ categories | join(" + ") }}</p>
+    {{ content | safe }}
+    <div class="media media--placeholder" style="aspect-ratio: 16/9"><span>Contenu du projet à venir (étape 5)</span></div>
+    <a class="btn" href="{{ '/realisations/' | url }}"><span>Retour aux réalisations</span></a>
+  </div>
+</section>

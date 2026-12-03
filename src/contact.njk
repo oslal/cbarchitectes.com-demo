@@ -1,0 +1,36 @@
+---
+layout: base.njk
+title: Contact
+bodyClass: page-contact theme-dark
+permalink: /contact/
+hero:
+  title: "Travaillons ensemble"
+  full: true
+---
+{% include "partials/hero.njk" %}
+
+<section class="section">
+  <div class="container grid grid--2">
+    <div class="contact-block">
+      <h3>Vous souhaitez discuter<br>avec nous de votre projet ?</h3>
+      <div>
+        <p>Écrivez-nous à</p>
+        <h3><a class="link-line" href="mailto:{{ site.email }}">{{ site.email }}</a></h3>
+      </div>
+    </div>
+    <div class="contact-block">
+      <h3>Vous souhaitez vous joindre<br>à notre équipe ?</h3>
+      <div>
+        <p>Écrivez-nous à</p>
+        <h3><a class="link-line" href="mailto:{{ site.emailJobs }}">{{ site.emailJobs }}</a></h3>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container stack">
+    <p>{{ site.address[0] }}<br>Montréal, Qc<br>H2K 2Z1</p>
+    <h3><a class="link-line" href="{{ site.phoneHref }}">{{ site.phone }}</a></h3>
+  </div>
+</section>

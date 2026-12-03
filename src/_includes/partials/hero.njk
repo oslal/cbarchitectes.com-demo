@@ -1,0 +1,19 @@
+{#- En-tête de page. Variables (front matter) :
+    hero.title  : titre H1 (HTML permis pour les <br>)
+    hero.image  : chemin de l'image de fond dans src/ (bloc gris si absente)
+    hero.vimeo  : URL player.vimeo.com (vidéo de fond, optionnelle)
+    hero.full   : true = 100vh (Contact), sinon 88vh -#}
+<section class="hero{% if hero.full %} hero--full{% endif %}{% if not hero.image and not hero.vimeo %} hero--plain{% endif %}">
+  {%- if hero.image %}
+  {% media hero.image, "", "", "hero__bg" %}
+  {%- endif %}
+  {%- if hero.vimeo %}
+  <div class="hero__video" aria-hidden="true">
+    <iframe src="{{ hero.vimeo }}&background=1&autoplay=1&loop=1&muted=1&autopause=0&dnt=1"
+            title="Vidéo d’ambiance" allow="autoplay; fullscreen; picture-in-picture" loading="eager" tabindex="-1"></iframe>
+  </div>
+  {%- endif %}
+  <div class="container hero__text">
+    <h1>{{ hero.title | safe }}</h1>
+  </div>
+</section>

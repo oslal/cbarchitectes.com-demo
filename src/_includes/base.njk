@@ -18,6 +18,7 @@
   <link rel="stylesheet" href="{{ '/css/main.css' | url }}">
   <script src="{{ '/js/menu.js' | url }}" defer></script>
   <script src="{{ '/js/cursor.js' | url }}" defer></script>
+  <script src="{{ '/js/site.js' | url }}" defer></script>
 </head>
 <body class="{{ bodyClass }}">
   <a class="skip-link" href="#contenu">Aller au contenu</a>
@@ -28,7 +29,11 @@
     <span class="menu-bg menu-bg--2"></span>
     <div class="menu-images" aria-hidden="true">
       {%- for item in site.menu %}
-      <img src="{{ item.image | url }}" alt="" loading="lazy" decoding="async">
+      {%- if item.image | exists %}
+      <img src="{{ item.image | prefixed }}" alt="" loading="lazy" decoding="async">
+      {%- else %}
+      <span class="menu-images__empty"></span>
+      {%- endif %}
       {%- endfor %}
     </div>
     <div class="container menu-page__inner">

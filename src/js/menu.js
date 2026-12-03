@@ -7,7 +7,8 @@
   if (!header || !toggle || !menu) return;
 
   const links = [...menu.querySelectorAll(".menu-nav a")];
-  const images = [...menu.querySelectorAll(".menu-images img")];
+  // Un élément par lien : <img> si l'image existe, sinon <span> vide
+  const images = [...menu.querySelectorAll(".menu-images > *")];
 
   // --- En-tête : état « défilé » (seuil à vérifier contre le site actuel)
   const SCROLL_THRESHOLD = 50;
@@ -20,7 +21,7 @@
   // --- Images de fond au survol des liens
   const showImage = (index) => {
     images.forEach((img, i) => img.classList.toggle("is-active", i === index));
-    menu.classList.add("has-image");
+    menu.classList.toggle("has-image", images[index]?.tagName === "IMG");
   };
   const clearImage = () => {
     images.forEach((img) => img.classList.remove("is-active"));

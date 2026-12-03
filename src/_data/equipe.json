@@ -1,0 +1,80 @@
+[
+  {
+    "nom": "Charles l’Organisé",
+    "role": "Architecte, associé",
+    "photo": "img/equipe/charles.webp",
+    "bio": "J’aime les structures. Qu’elles soient planifiées ou organiques. Je crois que la démarche de travail est tout aussi importante que le résultat. Mon sens de la planification et ma grande constance sont mis à profit à chaque étape du projet. Je suis un véritable passionné de rigueur."
+  },
+  {
+    "nom": "Marie Pierre l’Attentionnée",
+    "role": "B. Arch., associée, Conceptrice certifiée Passive House",
+    "photo": "img/equipe/marie-pierre.webp",
+    "bio": "J’aime le mouvement. Je suis innovatrice et toujours en action. Philanthrope, je suis sensible et attentive aux besoins de tous les collaborateurs d’un projet. Je crois en une architecture dynamique et rassembleuse, au service de l’humain. Je suis une véritable passionnée de développement."
+  },
+  {
+    "nom": "Julie la Consciencieuse",
+    "role": "Architecte, associée",
+    "photo": "img/equipe/julie.webp",
+    "bio": "J’aime l’équilibre. Ma vision d’ensemble d’un projet me permet d’agencer harmonieusement les paramètres programmatiques, esthétiques, techniques et budgétaires qui le composent. La réussite d’un projet réside dans la balance de ces caractéristiques qui peuvent parfois être en opposition, et l’apport de chaque intervenant est essentiel à l’atteinte de cet objectif. Je suis une véritable passionnée de cohérence."
+  },
+  {
+    "nom": "Justin l’Artiste",
+    "role": "B. Arch.",
+    "photo": "img/equipe/justin.webp",
+    "bio": "J’aime la conception. J’aime quand les concepts s’inscrivent dans un discours poétique, qui ramène la matière à sa symbolique. Mon approche créative est bien ancrée dans la réalité et respecte le lieu. Mes années d’expérience en architecture et dans le domaine des arts ont forgé ma liberté d’esprit. Je suis un véritable passionné de l’œuvre."
+  },
+  {
+    "nom": "Cindy l’Engagée",
+    "role": "Technologue, directrice technique",
+    "photo": "img/equipe/cindy.webp",
+    "bio": "J’aime l'action. Instigatrice, je m’engage avec cœur dans tout ce que j’entreprends. J’aime l’architecture pour son côté théâtral et parce qu’elle témoigne de l’importance de chaque élément qui entre en scène dans la construction d’un bâtiment. Je suis une véritable passionnée de mise en œuvre."
+  },
+  {
+    "nom": "Ophélie l’Enjouée",
+    "role": "Adjointe de direction",
+    "photo": "img/equipe/ophelie.webp",
+    "bio": "J’aime créer un milieu de travail harmonieux. Sociable de nature, j’apprécie de pouvoir contribuer positivement au quotidien de mes collaborateurs et construire une relation de confiance avec chaque client, car comme pour un projet d’architecture, chaque personne est unique. La cohésion et le bien-être des autres sont au cœur de mes priorités. Je suis une véritable passionnée de communication."
+  },
+  {
+    "nom": "Audrey l’Impliquée",
+    "role": "Architecte",
+    "photo": "img/equipe/audrey.webp",
+    "bio": "J’aime l’innovation. Ma curiosité, mon écoute et mon intérêt à trouver des solutions me permettent de bien accompagner les collaborateurs dans le bon déroulement d’un projet. Chaque nouveau mandat est unique et comporte ses défis. Ma force est d'adopter une approche proactive dans la recherche du résultat idéal. Je suis une véritable passionnée de création."
+  },
+  {
+    "nom": "Marylou l’Informée",
+    "role": "Architecte, Associée écologique LEED",
+    "photo": "img/equipe/marylou.webp",
+    "bio": "J’aime regarder en avant. Sensible au monde de demain, je crois en une architecture inclusive, vivante et respectueuse de l’environnement. Je porte une attention particulière à l’impact d’un projet sur ses utilisateurs et sur le contexte dans lequel il s’intègre. Je suis une véritable passionnée d’avenir."
+  },
+  {
+    "nom": "Oscar l’Ingénieux",
+    "role": "M. Arch.",
+    "photo": "img/equipe/oscar.webp",
+    "bio": "J’aime explorer, apprendre et donner forme aux idées. Autodidacte et intuitif, je touche à plusieurs disciplines avec curiosité et polyvalence. J’aime comprendre les outils, les maîtriser et les mettre au service d’une idée claire, efficace et bien présentée. Avec sensibilité et justesse, je contribue aux projets en gardant l’esprit ouvert et l’œil attentif. Je suis un véritable passionné d’idées."
+  },
+  {
+    "nom": "Anthony l’Agile",
+    "role": "Stagiaire",
+    "photo": "img/equipe/anthony.webp",
+    "bio": "J’aime repousser mes limites et donner le meilleur de moi-même. Travaillant et persévérant, j’aborde chaque projet avec énergie, intelligence et volonté d’apprendre. Débrouillard et attentif aux enjeux, je m’adapte rapidement aux défis et je cherche toujours à progresser. Pour moi, la réussite d’un projet repose sur l’engagement, l’effort collectif et l’envie de se dépasser. Je suis un véritable passionné de dépassement."
+  },
+  {
+    "nom": "Alex le Chevronné",
+    "role": "Architecte",
+    "photo": "img/equipe/alex.webp",
+    "bio": "J’aime comprendre les projets dans leurs moindres détails. Rigoureux et calme, j’aborde chaque mandat avec un esprit logique et analytique. Mon expérience en gestion de projets et en surveillance de chantier me permet d’assurer la coordination et la cohésion d’un projet du début à la fin. J’aime les détails techniques et les projets bien ficelés. Je suis un véritable passionné de savoir-faire."
+  },
+  {
+    "nom": "Mike le Déterminé",
+    "role": "B. Sc. Arch.",
+    "photo": "img/equipe/mike.webp",
+    "bio": "J’aime viser grand et chercher constamment à m’améliorer. Curieux et polyvalent, j’aime explorer des domaines variés, apprendre de nouvelles façons de faire et nourrir mes projets jusqu’à les faire mûrir. J’aborde chaque mandat avec ouverture et engagement, en misant sur le développement, l’évolution et l’amélioration continue. Je suis un véritable passionné de progression."
+  },
+  {
+    "nom": "David l'Astucieux",
+    "role": "Technologue",
+    "photo": "img/equipe/david.webp",
+    "bio": "J’aime imaginer des solutions qui ouvrent de nouvelles perspectives. Curieux et créatif, j’aborde chaque projet avec une vision d’ensemble, en cherchant à comprendre ses enjeux, ses contraintes et son potentiel. Mon esprit stratégique et ma capacité d’adaptation me permettent de faire avancer les projets avec efficacité. J’aime réfléchir, organiser et innover. Je suis un véritable passionné de solutions créatives."
+  }
+]

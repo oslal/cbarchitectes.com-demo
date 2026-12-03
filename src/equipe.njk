@@ -1,0 +1,80 @@
+---
+layout: base.njk
+title: Équipe
+bodyClass: page-equipe
+permalink: /equipe/
+hero:
+  title: "Ce qui nous définit"
+  image: img/equipe/entete.webp
+valeurs:
+  - titre: Nous sommes gentils
+    texte: "Nous croyons que la gentillesse doit être au cœur des rapports humains puisqu’elle permet à chacun d’évoluer en toute confiance et de donner son meilleur. Nous savons, pour l’avoir mille fois expérimenté, que la bienveillance, le respect et la reconnaissance créent un terreau fertile pour la créativité. Bref, nous aimons les gens."
+    image: img/equipe/gentils.webp
+  - titre: Nous sommes travaillants
+    texte: "Nous croyons qu’il y a du plaisir à fournir un effort. Nous aimons chaque étape d’un projet. Nous savons que la minutie, la discipline et l’attention sont les meilleurs moyens d’atteindre des résultats satisfaisants, et nous n’hésitons jamais à nous épauler les uns les autres pour produire un meilleur produit en toute complicité. Bref, nous aimons nous mettre à l’œuvre."
+    image: img/equipe/travaillants.webp
+  - titre: Nous sommes créatifs
+    texte: "Pour nous, créer est une façon de répondre au besoin du réel. Notre créativité est responsable et respectueuse. Elle nous aide à trouver, ensemble, des solutions qui tiennent compte du passé, du lieu et de l’environnement bâti. C’est une créativité ancrée dans la vraie vie. Bref, nous sommes ingénieux."
+    image: img/equipe/creatifs.webp
+  - titre: Nous sommes engagés
+    texte: "Nous croyons que nous avons notre rôle à jouer dans la suite du monde et nous mettons tout notre cœur dans chacun de nos projets. Nous investissons notre temps et notre énergie dans le développement et le perfectionnement des membres de notre équipe. Bref, nous sommes tournés vers l’avenir."
+    image: img/equipe/engages.webp
+galerie:
+  - [img/equipe/galerie-ambiance.webp, "900/600"]
+  - [img/equipe/galerie-carre.webp, "600/600"]
+  - [img/equipe/galerie-pickleball.jpg, "799/600"]
+  - [img/equipe/galerie-atelier.webp, "658/600"]
+  - [img/equipe/galerie-portrait.jpg, "450/600"]
+---
+{% include "partials/hero.njk" %}
+
+<section class="section">
+  <div class="container stack stack--lg">
+    {# PLACEHOLDER : texte animé (Lottie) du site actuel #}
+    <div class="lottie-slot">
+      <div class="media media--placeholder" style="aspect-ratio: 3/1" role="img" aria-label="Texte animé à venir"><span>Animation Lottie — cb-text-equipe-3.json</span></div>
+    </div>
+    <a class="btn" href="{{ '/contact/' | url }}"><span>Travaillons ensemble</span></a>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container rows rows--alt">
+    {% for v in valeurs %}
+    <div class="row row--wide{% if loop.index % 2 == 0 %} row--reverse{% endif %}">
+      <div class="row__text stack">
+        <h3>{{ v.titre }}</h3>
+        <p>{{ v.texte }}</p>
+      </div>
+      <div class="row__media">{% media v.image, "", "3/2" %}</div>
+    </div>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="stack section__title">
+      <h2>Rencontrez nos passionnés</h2>
+      <h3>Nous unissons nos forces et nous mettons nos talents<br>à contribution.</h3>
+    </div>
+    <ul class="team">
+      {% for m in equipe %}
+      <li class="team__member">
+        {% media m.photo, m.nom, "3/4" %}
+        <h3>{{ m.nom }}</h3>
+        <p class="team__role">{{ m.role }}</p>
+        <p>{{ m.bio }}</p>
+      </li>
+      {% endfor %}
+    </ul>
+  </div>
+</section>
+
+<section class="section">
+  <div class="gallery" tabindex="0" aria-label="Galerie de l’atelier">
+    {% for g in galerie %}
+    <div class="gallery__item">{% media g[0], "", g[1] %}</div>
+    {% endfor %}
+  </div>
+</section>

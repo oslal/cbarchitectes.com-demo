@@ -1,0 +1,97 @@
+---
+layout: base.njk
+title: Approche
+bodyClass: page-approche
+permalink: /approche/
+hero:
+  title: "Un atelier respectueux<br>des gens et des lieux"
+  image: img/menu/approche.webp
+etapes:
+  - titre: "Des gens qui mangent, bougent,<br>aiment, vivent dans les espaces<br>que nous avons conçus."
+    texte: "Nous prenons le temps d’apprendre à les connaître : Qu’est-ce qui fait vibrer leur cœur ? Quelle est leur définition du bonheur ? Quels sont leurs limitations, leurs défis, leurs rêves ?"
+    image: img/approche/gens.webp
+  - titre: "L’idée, c’est ce qui nous propulse<br>en avant."
+    texte: "C’est notre réponse réaliste et concrète aux besoins et budget des gens. C’est une solution qui tient compte du passé, du présent et de l’avenir. Nous travaillons l’idée jusqu’à ce que nous arrivions au moment où nous pouvons dire : nous aimerions occuper cet espace."
+    image: img/approche/idee.webp
+  - titre: "Les travaux, c’est la réalisation<br>du résultat recherché."
+    texte: "C’est aussi le moment d’accompagner, d’écouter et de porter attention. De vraiment mettre l’idée au service des gens pour qui elle a été imaginée. C’est un tremplin vers la vie."
+    image: img/approche/travaux.webp
+  - titre: "Les gens, c’est aussi notre équipe."
+    texte: "Pour concrétiser notre approche, nous nous reposons sur une équipe d’humains dont la complicité s’articule autour de valeurs communes. Nous sommes gentils, travaillants, créatifs et engagés."
+    image: img/approche/equipe.webp
+services:
+  - numero: "01"
+    titre: Conception
+    phases:
+      - ["01.1", "Phase préconceptuelle", "Nous apprenons à nous connaître et nous nous familiarisons avec votre bâtiment ou votre site. Par le biais d’une collecte de données exhaustive, nous nous assurons de recueillir toutes les informations nécessaires pour bien évaluer la faisabilité du projet et poser les bases d’une bonne planification."]
+      - ["01.2", "Phase de l’esquisse", "Nous amorçons la conception de votre projet. Après tempêtes d’idées, recherches de précédents et diverses analyses, un premier concept architectural qui tient compte des caractéristiques propres à votre projet vous est proposé."]
+      - ["01.3", "Phase des plans et devis préliminaires", "Nous poursuivons la conception de votre projet. Le concept architectural proposé à la phase précédente s’ajuste, se précise et se développe toujours en tenant compte des caractéristiques uniques à votre projet."]
+      - ["01.4", "Phase des plans et devis définitifs", "Nous finalisons la conception de votre projet. Les plans et devis d’architecture sont complétés et bien coordonnés avec ceux des ingénieurs et autres experts-conseils. C’est au cours de cette étape que les dessins techniques utiles aux approbations municipales et aux appels d’offres aux entrepreneurs sont produits."]
+  - numero: "02"
+    titre: Construction
+    phases:
+      - ["02.1", "Phase de l’appel d’offres aux soumissionnaires", "Nous vous accompagnons et vous conseillons pour l’obtention de soumissions d’entrepreneurs intéressés par votre projet. En plus d’étudier les soumissions avec vous, nous assurons la gestion des instructions aux soumissionnaires et nous coordonnons, lorsque requis, les visites sur les lieux du chantier."]
+      - ["02.2", "Phase de l’administration du contrat de construction", "Nous administrons le contrat de construction. Nous effectuons des visites de chantier afin de nous assurer que les travaux sont conformes aux documents contractuels. Nous fournissons également à l’entrepreneur toute l’information nécessaire à la réalisation et l’évolution des travaux."]
+      - ["02.3", "Phase de l’après-construction", "Nous effectuons le suivi de votre projet durant l’année de garantie. Si des corrections s’avèrent nécessaires, nous effectuons le suivi des travaux directement auprès de l’entrepreneur."]
+---
+{% include "partials/hero.njk" %}
+
+<section class="section">
+  <div class="container intro">
+    <h2>L’architecture à dimension humaine.<br>Qu’est-ce que cela signifie ?</h2>
+    <p class="intro__text">Que notre point de départ, c’est l’humain. Plus concrètement, cela se traduit au quotidien par l’attention que nous portons à nos clients, à bien comprendre leurs besoins. Pour nous, la réussite d’un projet d’architecture ne s’évalue pas seulement au produit fini, mais aussi au processus qui a mené à le réaliser. Nous aimons dire que nous travaillons d’abord et avant tout dans les relations humaines.</p>
+  </div>
+</section>
+
+<nav class="section-nav" aria-label="Sections de la page">
+  <div class="container section-nav__inner">
+    <a href="#sec_1">Qui sommes-nous ?</a>
+    <a href="#sec_2">Nos services</a>
+  </div>
+</nav>
+
+<section class="section" id="sec_1">
+  <div class="container">
+    <h2 class="section__title">Avant les travaux, il y a l’idée,<br>et avant l’idée, il y a des gens.</h2>
+    <div class="rows">
+      {% for e in etapes %}
+      <div class="row">
+        <div class="row__text stack">
+          <h3>{{ e.titre | safe }}</h3>
+          <p>{{ e.texte }}</p>
+        </div>
+        <div class="row__media">{% media e.image, "", "616/486" %}</div>
+      </div>
+      {% endfor %}
+    </div>
+    <a class="btn section__cta" href="{{ '/contact/' | url }}"><span>Travaillons ensemble</span></a>
+  </div>
+</section>
+
+<section class="section" id="sec_2">
+  <div class="container">
+    <div class="intro">
+      <h2>Nous sommes d’avis qu’il s’agit<br>avant tout d’un travail d’équipe</h2>
+      <p class="intro__text strong">Nos services sont modulables en fonction de vos besoins, vos contraintes budgétaires et votre expérience. Il suffit d’en discuter ensemble pour trouver la bonne formule.</p>
+    </div>
+    <div class="accordions">
+      {% for s in services %}
+      <details class="accordion">
+        <summary><h3><span class="accordion__num">{{ s.numero }}</span> {{ s.titre }}</h3><span class="accordion__icon" aria-hidden="true"></span></summary>
+        <div class="accordion__body">
+          {% for ph in s.phases %}
+          <div class="phase">
+            <span class="phase__num">{{ ph[0] }}</span>
+            <div>
+              <h4>{{ ph[1] }}</h4>
+              <p>{{ ph[2] }}</p>
+            </div>
+          </div>
+          {% endfor %}
+        </div>
+      </details>
+      {% endfor %}
+    </div>
+    <a class="btn section__cta" href="{{ '/realisations/' | url }}"><span>Découvrez nos réalisations</span></a>
+  </div>
+</section>

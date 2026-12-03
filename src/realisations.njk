@@ -1,0 +1,33 @@
+---
+layout: base.njk
+title: Réalisations
+bodyClass: page-realisations
+permalink: /realisations/
+hero:
+  title: "Nous réalisons de beaux<br>projets. Ils sont variés<br>et reçoivent tous le même<br>niveau d’attention."
+  image: img/realisations/entete.jpg
+---
+{% include "partials/hero.njk" %}
+
+<section class="section section--no-bottom">
+  <div class="container">
+    <div class="filters" role="toolbar" aria-label="Filtrer les réalisations">
+      <button type="button" class="filters__btn is-active" data-filter="tous" aria-pressed="true">Tous</button>
+      {% for c in site.categories %}
+      <button type="button" class="filters__btn" data-filter="{{ c | slugify }}" aria-pressed="false">{{ c }}</button>
+      {% endfor %}
+    </div>
+
+    <ul class="projects" id="projects">
+      {% for p in collections.projets %}
+      <li class="project-card" data-categories="{% for c in p.data.categories %}{{ c | slugify }} {% endfor %}">
+        <a href="{{ p.url | url }}">
+          {% media p.data.image, p.data.title, "616/400" %}
+          <span class="project-card__cat">{{ p.data.categories | join(" + ") }}</span>
+          <h3>{{ p.data.title }}</h3>
+        </a>
+      </li>
+      {% endfor %}
+    </ul>
+  </div>
+</section>

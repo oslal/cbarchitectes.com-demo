@@ -2,17 +2,67 @@
 layout: base.njk
 title: Accueil
 bodyClass: page-accueil
+hero:
+  title: "L’architecture<br>à dimension humaine"
+  image: img/accueil/entete.jpeg
+  vimeo: "https://player.vimeo.com/video/957326138?h=31e78a6fa5"
 ---
-{# PLACEHOLDER — étape 1 seulement. L'accueil réel est construit à l'étape 2. #}
-<section class="placeholder-hero">
-  <div class="container">
-    <h1>L’architecture<br>à dimension humaine</h1>
+{% include "partials/hero.njk" %}
+
+{# --- Un atelier respectueux --- #}
+<section class="section">
+  <div class="container grid grid--split">
+    <div class="stack">
+      <h2>Un atelier<br>respectueux des<br>gens et des lieux</h2>
+      <p class="narrow">L’architecture à dimension humaine. Qu’est-ce que cela signifie ? Que notre point de départ, c’est l’humain.</p>
+      <a class="btn" href="{{ '/approche/' | url }}"><span>Découvrez notre approche</span></a>
+    </div>
+    <div class="split__media">
+      {% videoPlaceholder "Accueil, approche", "16/9" %}
+    </div>
   </div>
 </section>
 
-<section class="placeholder-section">
+{# --- Ce qui nous définit --- #}
+<section class="section">
+  <div class="container grid grid--split grid--reverse">
+    <div class="split__media split__media--bleed">
+      {% videoPlaceholder "Accueil, équipe", "16/9" %}
+    </div>
+    <div class="stack">
+      <h2>Ce qui nous<br>définit</h2>
+      <p class="narrow">Nous sommes gentils, travaillants, créatifs et engagés. Nous unissons nos forces et nous mettons nos talents à contribution.</p>
+      <a class="btn" href="{{ '/equipe/' | url }}"><span>Découvrez notre équipe</span></a>
+    </div>
+  </div>
+</section>
+
+{# --- Projet en vedette --- #}
+<section class="section">
   <div class="container">
-    <h2>Gabarit en construction</h2>
-    <p>Étape 1 : en-tête, menu et pied de page. Faites défiler pour tester le comportement de l’en-tête.</p>
+    <div class="featured">
+      <div class="featured__text stack">
+        <h3>Les Habitations l’Envolée</h3>
+        <p>Ce bâtiment résidentiel permet à l’organisme communautaire l’Auberge du Cœur l’Envolée d’offrir un milieu de vie stable et encadré à une clientèle en situation de vulnérabilité. Il comprend 30 logements destinés à des jeunes adultes et des familles monoparentales vivant des problématiques multiples, ainsi que des espaces communs favorisant les échanges entre résidents et intervenants.</p>
+        <dl class="info">
+          <div><dt>Intervention</dt><dd>Nouvelle construction<br>2017</dd></div>
+          <div><dt>Lieu</dt><dd>Laval</dd></div>
+        </dl>
+      </div>
+      <div class="slider" data-slider>
+        <div class="slider__track" tabindex="0" aria-label="Photos du projet">
+          {% for n in ["04", "08", "03", "05"] %}
+          <a class="slider__slide" href="{{ '/project/les-habitations-lenvolee/' | url }}">
+            {% media "img/accueil/envolee-" ~ n ~ ".jpg", "Les Habitations l’Envolée, photo " ~ loop.index, "616/400" %}
+          </a>
+          {% endfor %}
+        </div>
+        <div class="slider__nav">
+          <button type="button" class="slider__btn" data-dir="-1" aria-label="Photo précédente">←</button>
+          <button type="button" class="slider__btn" data-dir="1" aria-label="Photo suivante">→</button>
+        </div>
+      </div>
+    </div>
+    <a class="btn section__cta" href="{{ '/realisations/' | url }}"><span>Découvrez nos réalisations</span></a>
   </div>
 </section>

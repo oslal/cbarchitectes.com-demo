@@ -1,0 +1,5 @@
+{
+  "layout": "projet.njk",
+  "bodyClass": "page-projet",
+  "permalink": "/project/{{ page.fileSlug }}/"
+}
